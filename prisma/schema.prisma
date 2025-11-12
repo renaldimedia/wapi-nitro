@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model wa_auth {
+  id               Int       @id @default(autoincrement())
+  session_id       String    @unique
+  phone_number     String?   @unique
+  display_name     String?
+  status           String    @default("disconnected") // connected, connecting, disconnected
+  creds            String    // serialized creds (JSON)
+  keys             String    // serialized keys (JSON)
+  last_qr          String?   // base64 QR (opsional)
+  last_seen        DateTime?
+  connected_at     DateTime?
+  disconnected_at  DateTime?
+  updated_at       DateTime  @default(now()) @updatedAt
+  created_at       DateTime  @default(now())
+
+  @@index([status])
+  @@index([session_id])
+}

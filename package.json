@@ -1,0 +1,22 @@
+{
+  "name": "nitro-app",
+  "private": true,
+  "scripts": {
+    "build": "nitro build",
+    "dev": "nitro dev",
+    "preview": "node .output/server/index.mjs",
+    "db:generate": "dotenv -e .env -- npx prisma generate",
+    "db:migrate": "dotenv -e .env -- npx prisma migrate dev"
+  },
+  "devDependencies": {
+    "h3": "^1.15.4",
+    "nitropack": "^2.12.4"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.18.0",
+    "@whiskeysockets/baileys": "^7.0.0-rc.6",
+    "baileys": "^7.0.0-rc.6",
+    "prisma": "^6.18.0",
+    "qrcode": "^1.5.4"
+  }
+}

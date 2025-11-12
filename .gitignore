@@ -1,0 +1,13 @@
+node_modules
+dist
+.data
+.nitro
+.cache
+.output
+.env
+.env.local
+prisma/migrations
+prisma/dev.db
+/generated/prisma
+auth_info
+package-lock.json
